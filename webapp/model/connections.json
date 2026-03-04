@@ -1,0 +1,14 @@
+{
+  "connections": [
+    { "airline": "AA", "connectionNumber": "17",   "departCity": "NEW YORK",    "arrivalCity": "SAN FRANCISCO" },
+    { "airline": "BA", "connectionNumber": "642",  "departCity": "LONDON",      "arrivalCity": "DUBAI" },
+    { "airline": "QR", "connectionNumber": "921",  "departCity": "DOHA",        "arrivalCity": "SYDNEY" },
+    { "airline": "SQ", "connectionNumber": "403",  "departCity": "SINGAPORE",   "arrivalCity": "TOKYO" },
+    { "airline": "LH", "connectionNumber": "457",  "departCity": "FRANKFURT",   "arrivalCity": "LOS ANGELES" },
+    { "airline": "EK", "connectionNumber": "208",  "departCity": "DUBAI",       "arrivalCity": "NEW YORK" },
+    { "airline": "AF", "connectionNumber": "338",  "departCity": "PARIS",       "arrivalCity": "MONTREAL" },
+    { "airline": "DL", "connectionNumber": "106",  "departCity": "ATLANTA",     "arrivalCity": "AMSTERDAM" },
+    { "airline": "QF", "connectionNumber": "12",   "departCity": "SYDNEY",      "arrivalCity": "LONDON" }
+
+ ]
+}

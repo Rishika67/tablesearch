@@ -1,0 +1,128 @@
+<mvc:View
+  controllerName="app.tablesearch.controller.Table"
+  
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+	xmlns:fb="sap.ui.comp.filterbar"
+  xmlns:l="sap.ui.layout">
+ 
+
+  <f:DynamicPage headerExpanded="{/headerExpanded}">
+  <f:title>
+				<f:DynamicPageTitle>
+					<!-- <f:heading>
+						<svm:SmartVariantManagement id="svm" showExecuteOnSelection="true" />
+					</f:heading> -->
+					<!-- <f:expandedContent>
+						<Label id="expandedLabel" text="No filters active" />
+					</f:expandedContent>
+					<f:snappedContent>
+						<Label id="snappedLabel" text="No filters active" />
+					</f:snappedContent> -->
+				</f:DynamicPageTitle>
+			</f:title>
+      
+    
+  <f:header>
+    <f:DynamicPageHeader >
+					<f:content>
+          
+						<fb:FilterBar id="filterbar" persistencyKey="myPersKey" useToolbar="false" search=".onSearch" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad">
+							<fb:filterGroupItems>
+
+								<fb:FilterGroupItem name="Airline" label="Airline" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<Input id="inAirline" width="100%"
+                    showValueHelp="true"
+                    valueHelpRequest=".onValueHelpRequest"/>
+									</fb:control>
+								</fb:FilterGroupItem>
+
+								<fb:FilterGroupItem name="Connection Number" label="Connection Number" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<Input id="inConn" width="100%"
+                    showValueHelp="true"
+                    valueHelpRequest=".onValueHelpRequest"/>
+									</fb:control>
+								</fb:FilterGroupItem>
+
+								<fb:FilterGroupItem name="Depart City" label="Depart City" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<Input id="inDepart" width="100%"
+                    showValueHelp="true"
+                    valueHelpRequest=".onValueHelpRequest"/>
+									</fb:control>
+								</fb:FilterGroupItem>
+
+								<fb:FilterGroupItem name="Arrival City" label="Arrival City" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<Input id="inArrival" width="100%"
+                    showValueHelp="true"
+                    valueHelpRequest=".onValueHelpRequest"/>
+									</fb:control>
+								</fb:FilterGroupItem>
+
+							</fb:filterGroupItems>
+						</fb:FilterBar>
+					</f:content>
+				</f:DynamicPageHeader>
+      </f:header>
+
+
+        
+      <f:content>
+
+    
+    <Table
+        id="airlineTable"
+        inset="false"
+        items="{
+            path: '/connections',
+            sorter: {
+                path: 'airline'
+            }
+        }"
+        >
+
+        <headerToolbar>
+            <OverflowToolbar>
+                
+                <Title text="Standard" level="H2"/>
+                <ToolbarSpacer/>
+                
+            </OverflowToolbar>
+        </headerToolbar>
+
+        <columns>
+            <Column>
+                <Text text="Airline"/>
+            </Column>
+            <Column>
+                <Text text="Connection Number"/>
+            </Column>
+            <Column>
+                <Text text="Depart. city"/>
+            </Column>
+            <Column>
+                <Text text="Arrival city"/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem type="Navigation"> 
+                <cells>
+                    <Text text="{airline}"/>
+                    <Text text="{connectionNumber}"/>
+                    <Text text="{departCity}"/>
+                    <Text text="{arrivalCity}"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+
+    </Table>
+
+</f:content>
+
+  </f:DynamicPage>
+</mvc:View>
